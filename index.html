@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cirurgia Geral 2029</title>
+<style>
+/* Same look as the Garmin dashboard: near-black, hairline grid, Arial. Every colour is a shade of purple. */
+:root{color-scheme:dark;--page:#0b0711;--surface:#120c1b;--surface-2:#1a1226;--grid:#221733;--axis:#3d2c59;--border:#281b3c;--hair:#1a1227;
+--ink:#dcc2ff;--ink-2:#bd98f0;--muted:#9b76d1;--accent:#a855f7;
+--s1:#9333ea;--s2:#dcc2ff;--h0:#1d142b;--h1:#3b1a66;--h2:#6425ad;--h3:#a855f7;--h4:#dcc2ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;color:var(--ink);font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;-webkit-font-smoothing:antialiased;background:var(--page);
+background-image:linear-gradient(var(--hair) 1px,transparent 1px),linear-gradient(90deg,var(--hair) 1px,transparent 1px);background-size:48px 48px;background-attachment:fixed}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px 200px}h1,h2,h3,p{margin:0}em{font-style:normal;color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nav{position:sticky;top:0;z-index:20;background:rgba(11,7,17,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav-in{max-width:1200px;margin:0 auto;padding:0 16px;height:56px;display:flex;align-items:center;gap:20px}
+.brand{font-weight:800;font-size:14px;letter-spacing:.14em;color:var(--accent);white-space:nowrap;text-decoration:none}
+.synced{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.nav-links{margin-left:auto;display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}
+.nav-links a{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;white-space:nowrap;padding:6px 0;font-weight:600}
+.nav-links a:hover{color:var(--ink)}.nav-links a.on{color:var(--accent)}
+.top-hero{padding:64px 0 24px;text-align:center}
+.top-hero h1{font-weight:800;line-height:.95;letter-spacing:-.02em;font-size:clamp(44px,12vw,150px);text-transform:uppercase}
+.top-hero h1 span{display:block}.top-hero h1 .hot{color:var(--accent)}
+.tagline{margin:28px auto 0;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;justify-content:center;gap:14px}
+.tagline::before,.tagline::after{content:"";width:36px;height:1px;background:var(--axis)}
+.totals{display:grid;grid-template-columns:repeat(4,1fr);margin-top:48px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.total{padding:26px 16px 22px;border-left:1px solid var(--border)}.total:first-child{border-left:0}
+.total .n{font-weight:800;font-size:clamp(28px,3.6vw,44px);color:var(--accent);letter-spacing:-.01em;line-height:1}
+.total .l{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.total .f{font-size:12px;color:var(--ink-2);margin-top:14px;padding-top:12px;border-top:1px solid var(--hair);line-height:1.5}.total .f b{color:var(--accent)}
+.section{margin-top:88px}.sec-num{font-size:11px;color:var(--accent);letter-spacing:.1em}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:10px 0 24px}
+.sec-title{font-weight:800;font-size:clamp(34px,5.4vw,60px);letter-spacing:-.02em;line-height:.95}.sec-tag{font-size:12.5px;color:var(--muted);margin-top:10px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:22px;min-width:0}
+.q{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}.sub{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+.mosaic{display:grid;gap:1px;background:var(--border);border:1px solid var(--border)}.mosaic>*{background:var(--surface)}
+.kpis{grid-template-columns:repeat(4,1fr);margin-bottom:12px}.kpi{display:flex;flex-direction:column;gap:6px;padding:20px;min-width:0}
+.kpi .label{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.kpi .value{font-size:36px;font-weight:800;letter-spacing:-.02em;line-height:1.05}.kpi .delta{font-size:12.5px;color:var(--ink-2);line-height:1.45}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:transparent;border:1px solid var(--axis);padding:8px 14px;cursor:pointer;border-radius:2px}
+.seg button:hover{color:var(--ink);border-color:var(--muted)}.seg button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:rgba(168,85,247,.12)}
+.warn{border:1px solid var(--border);border-left:2px solid var(--accent);background:var(--surface-2);padding:14px 16px;font-size:13px;line-height:1.55;color:var(--ink-2);margin-top:12px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0;font-size:12px;color:var(--ink-2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--muted);font-size:11px;font-family:inherit}
+.scroll{overflow-x:auto}.heat{width:834px}
+.path-stats{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:20px}
+.path-stats>div{background:var(--surface);padding:14px 16px}.path-stats .v{font-size:28px;font-weight:800;color:var(--accent);line-height:1}
+.path-stats .k{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:6px;line-height:1.4}
+.bar{display:grid;grid-template-columns:minmax(90px,34%) 1fr 48px;gap:10px;align-items:center;margin-top:10px;font-size:13px}
+.bar .n{overflow-wrap:anywhere;line-height:1.25;color:var(--ink-2)}
+.track{height:14px}.track i{display:block;height:100%;min-width:2px;border-radius:0 2px 2px 0;background:var(--s1)}
+details{margin-top:14px}summary{cursor:pointer;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);padding:4px 0}
+table{width:100%;border-collapse:collapse;margin-top:10px}th{font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-size:10px;padding:8px;border-bottom:1px solid var(--axis);text-align:left}
+td{padding:10px 8px;border-bottom:1px solid var(--grid);font-size:12.5px;text-align:left}td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}th:first-child,td:first-child{padding-left:0}
+.empty{color:var(--muted);font-size:12px;padding:40px 0;text-align:center}
+.dock{position:fixed;left:18px;right:18px;bottom:18px;z-index:30;display:flex;align-items:flex-end;gap:12px;pointer-events:none}.next-card{position:relative;pointer-events:auto;width:300px;background:rgba(18,12,27,.97);border:1px solid var(--axis);padding:16px 18px}
+.next-card .x{position:absolute;right:8px;top:6px;background:none;border:0;color:var(--muted);font-size:16px;cursor:pointer;padding:4px}
+.rc-k{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}.rc-title{font-weight:800;font-size:18px;margin:4px 0 12px}
+.rc-row{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;padding-top:12px;border-top:1px solid var(--border)}.rc-v,.rc-v.clock{font-size:14px;font-weight:700;margin-top:4px;white-space:nowrap}.rc-v.clock small{font-size:10px;margin:0 4px 0 1px}
+.rc-btn{display:block;margin-top:14px;text-align:center;color:var(--accent);border:1px solid var(--accent);background:rgba(168,85,247,.12);font-weight:700;font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:10px;text-decoration:none}
+.credit{margin-top:96px;padding-top:18px;border-top:1px solid var(--border);font-size:11.5px;letter-spacing:.06em;color:var(--muted);text-align:center;line-height:1.8}
+#anki-box{margin-left:auto}
+#tip{position:fixed;z-index:40;pointer-events:none;background:#1a1226;border:1px solid var(--axis);border-radius:3px;padding:10px 12px;font-size:11.5px;line-height:1.7;box-shadow:0 10px 30px rgba(11,7,17,.8);white-space:pre-line;opacity:0;max-width:260px}
+@media(max-width:960px){.grid2{grid-template-columns:1fr}.kpis,.totals{grid-template-columns:1fr 1fr}.total:nth-child(3){border-left:0}.total:nth-child(n+3){border-top:1px solid var(--border)}.path-stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.synced{display:none}.nav-in{gap:14px}.top-hero{padding-top:40px}.tagline{font-size:11px}.kpi .value{font-size:28px}.kpi,.card{padding:16px}.section{margin-top:64px}.path-stats{grid-template-columns:1fr 1fr}
+.wrap{padding-bottom:140px}.dock{left:10px;right:10px;bottom:10px;flex-direction:column;align-items:stretch;gap:6px}#anki-box{margin:0}.next-card{width:auto;padding:10px 40px 10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}.next-card>.rc-k,.next-card .rc-btn,.next-card .rc-row>div:last-child{display:none}.next-card .rc-title{margin:0;font-size:14px}.next-card .rc-row{border:0;padding:0;display:block}.next-card .rc-row>div{display:flex;gap:8px;align-items:center}.next-card .rc-row .rc-k{display:none}.next-card .rc-v{margin:0}}
+.count{display:grid;grid-template-columns:minmax(280px,400px) 1fr;padding:0}.count-l{padding:28px;border-right:1px solid var(--border);background:radial-gradient(130% 120% at 0 0,rgba(168,85,247,.16),transparent 60%)}
+.big{font-size:104px;font-weight:800;line-height:.95;letter-spacing:-.03em;color:var(--accent);margin-top:14px}.unit{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.count .clock{font-size:22px;font-weight:700;margin-top:14px;font-variant-numeric:tabular-nums}.count .clock small{font-size:11px;color:var(--muted);font-weight:400;margin:0 8px 0 2px}
+.who{font-weight:800;font-size:24px;margin-top:20px}.count-r{padding:14px 24px;min-width:0}
+.ex{display:grid;grid-template-columns:62px 1fr auto;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--grid)}.ex:last-child{border:0}
+.ex .d{font-size:24px;font-weight:800;color:var(--accent);text-align:right;line-height:1}.ex .nm{font-weight:700;font-size:14px}.ex .st{font-size:12px;color:var(--muted);margin-top:3px}.ex .dt{font-size:12.5px;text-align:right;color:var(--ink-2)}
+.est{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;border:1px dashed var(--muted);color:var(--muted);padding:1px 5px;margin-left:6px;border-radius:2px}
+.est.ok{border-style:solid;border-color:var(--accent);color:var(--ink)}
+.cal{display:grid;grid-template-columns:1.7fr 1fr;gap:12px;margin-top:12px}.cal-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.cal-h b{font-size:20px;font-weight:800}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--border);border:1px solid var(--border)}
+.days>div{background:var(--surface);min-height:78px;padding:6px;font-size:11px;color:var(--muted)}.days>.wd{min-height:0;text-align:center;font-size:10px;letter-spacing:.12em;text-transform:uppercase}.days>.out{background:var(--page)}
+.days>.today{box-shadow:inset 0 2px 0 var(--accent);color:var(--ink)}
+.ev{display:block;margin-top:4px;padding:3px 5px;font-size:10.5px;line-height:1.25;border-radius:2px;overflow-wrap:anywhere;border:1px solid transparent}
+.k-opens{background:#4c1d95;color:#e6d3ff}.k-closes{background:#d3b0ff;color:#1c0b33}.k-exam{background:#7e22ce;color:#f3e8ff}.ev.maybe{border:1px dashed #e6d3ff}.ev.k-closes.maybe{border-color:#5b2a94}
+.agenda{list-style:none;margin:12px 0 0;padding:0}.agenda li{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--grid);font-size:13px}.agenda li>b{color:var(--accent)}
+.eds{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}td .eds{margin:0}.ed{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;color:var(--ink-2);text-decoration:none;border:1px solid var(--axis);border-radius:2px;padding:4px 7px}.ed:hover{color:var(--ink);border-color:var(--accent);background:rgba(168,85,247,.12)}
+a.lnk{color:var(--ink-2)}td.nt{color:var(--muted);line-height:1.5;min-width:220px}
+@media(max-width:960px){.count,.cal{grid-template-columns:1fr}.count-l{border-right:0;border-bottom:1px solid var(--border)}}
+@media(max-width:600px){.count-l{padding:20px}.count-r{padding:8px 16px}.big{font-size:84px}.ex{grid-template-columns:48px 1fr;gap:10px}.ex .dt{grid-column:2;text-align:left}.days>div{min-height:46px;padding:4px}.ev{font-size:0;height:7px;padding:0;margin-top:3px}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Seções"><div class="nav-in">
+  <a class="brand" href="#top">CIRURGIA GERAL 2029</a><span class="synced" id="built"></span>
+  <div class="nav-links"><a href="#exams">Provas</a><a href="#study">Estudo</a><a href="#path">Caminho</a><a href="#anki">Anki</a><a href="#medcof">MedCof</a><a href="#notes">Notas</a></div>
+</div></nav>
+<div class="wrap" id="top">
+  <header class="top-hero"><h1><span>Cirurgia</span><span>Geral</span><span class="hot">2029</span></h1>
+    <div class="tagline">Um dia de cada vez</div><div class="totals" id="totals"></div></header>
+  <div id="warnings"></div>
+  <section class="section" id="exams">
+    <div class="sec-num">01</div>
+    <div class="sec-head"><div><h2 class="sec-title">As <em>provas</em></h2><p class="sec-tag">cirurgia geral, R1. contagem ao vivo, horário de são paulo.</p></div></div>
+    <div id="exams-body"></div>
+  </section>
+  <section class="section" id="study">
+    <div class="sec-num">02</div>
+    <div class="sec-head"><div><h2 class="sec-title">O <em>estudo</em></h2><p class="sec-tag">tempo de resposta no anki mais os minutos que você registra do medcof. o período também filtra as seções anki e medcof abaixo.</p></div><div class="seg" id="period" role="group" aria-label="Período"></div></div>
+    <div id="study-body"></div>
+  </section>
+  <section class="section" id="path">
+    <div class="sec-num">03</div>
+    <div class="sec-head"><div><h2 class="sec-title">O <em>caminho</em></h2><p class="sec-tag">cada quadrado é um dia. quanto mais claro, mais você estudou.</p></div><div class="seg" id="years" role="group" aria-label="Ano"></div></div>
+    <div id="path-body"></div>
+  </section>
+  <section class="section" id="anki">
+    <div class="sec-num">04</div>
+    <div class="sec-head"><div><h2 class="sec-title">Os <em>cartões</em></h2><p class="sec-tag">o que você respondeu no anki e o que está esperando.</p></div></div>
+    <div id="anki-body"></div>
+  </section>
+  <section class="section" id="medcof">
+    <div class="sec-num">05</div>
+    <div class="sec-head"><div><h2 class="sec-title">As <em>questões</em></h2><p class="sec-tag">seu registro do medcof, por área.</p></div></div>
+    <div id="medcof-body"></div>
+  </section>
+  <section class="section" id="notes">
+    <div class="sec-num">06</div>
+    <div class="sec-head"><div><h2 class="sec-title">As <em>notas</em></h2><p class="sec-tag">seu cofre residência no obsidian.</p></div></div>
+    <div id="notes-body"></div>
+  </section>
+  <footer class="credit" id="credit"></footer>
+</div>
+<div class="dock"><aside class="next-card" id="next" aria-label="Contagem para a próxima prova"><button class="x" aria-label="Fechar">×</button>
+  <div class="rc-k">Próxima prova</div><div class="rc-title" id="n-title"></div>
+  <div class="rc-row"><div><div class="rc-k">Faltam</div><div class="rc-v clock" id="n-count"></div></div><div><div class="rc-k">Data</div><div class="rc-v" id="n-date"></div></div></div>
+  <a class="rc-btn" href="#exams">Ver o calendário</a></aside>
+<aside class="next-card" id="anki-box" aria-label="Resumo do Anki"><button class="x" aria-label="Fechar">×</button>
+  <div class="rc-k">Anki</div><div class="rc-title" id="a-title"></div>
+  <div class="rc-row"><div><div class="rc-k">Última resposta</div><div class="rc-v" id="a-last"></div></div><div><div class="rc-k">Acertos</div><div class="rc-v" id="a-ok"></div></div></div>
+  <a class="rc-btn" href="#anki">Ver os cartões</a></aside></div>
+<div id="tip" role="status"></div>
+<script>
+const D={"built": "2026-12-23T16:00", "anki": {"days": [["2024-03-31", "Deleted cards", 157, 111, 44.61], ["2024-09-08", "AnKing Step Deck", 50, 33, 20.54], ["2024-09-08", "Instructions", 1, 1, 0.15], ["2024-09-12", "AnKing Step Deck", 2, 2, 1.09], ["2024-09-17", "AnKing Step Deck", 130, 89, 44.61], ["2024-09-18", "AnKing Step Deck", 25, 16, 10.13], ["2024-09-19", "AnKing Step Deck", 8, 8, 3.09], ["2025-08-06", "CM III", 14, 1, 5.13], ["2025-08-06", "Deleted cards", 16, 16, 0.35], ["2025-08-07", "CM III", 32, 1, 11.53], ["2025-08-10", "CM III", 8, 3, 1.88], ["2025-09-07", "AnKing Step Deck", 1, 1, 0.38], ["2025-09-10", "CM III", 8, 4, 3.68], ["2025-09-14", "CM III", 37, 23, 14.55], ["2025-09-15", "CM III", 16, 7, 7.08], ["2025-09-16", "Oftalmologia", 250, 195, 73.28], ["2025-09-17", "CM III", 238, 8, 79.85], ["2025-09-17", "Oftalmologia", 182, 86, 52.73], ["2025-09-18", "CM III", 120, 7, 33.58], ["2025-09-21", "Pediatria", 72, 0, 21.7], ["2025-09-21", "SDF VII", 82, 1, 19.58], ["2025-09-22", "Pediatria", 64, 1, 18.73], ["2025-09-23", "Ortopedia", 216, 4, 66.03], ["2025-09-23", "Otorrinolaringologia", 71, 0, 14.67], ["2025-10-01", "CM III", 194, 4, 51.5], ["2025-10-02", "CM III", 71, 8, 22.58], ["2025-10-03", "CM III", 6, 2, 3.22], ["2025-10-28", "Pediatria", 5, 5, 2.48], ["2025-11-11", "Oftalmologia", 39, 3, 17.1], ["2025-11-12", "CM III", 132, 19, 35.0], ["2026-02-04", "DIP", 34, 34, 15.02], ["2026-02-08", "DIP", 55, 3, 28.22], ["2026-02-09", "DIP", 71, 1, 28.85], ["2026-02-10", "DIP", 13, 10, 4.45], ["2026-02-22", "Farmacologia", 49, 0, 20.52], ["2026-02-23", "Farmacologia", 84, 2, 42.08], ["2026-02-25", "Emergências Médicas", 21, 0, 5.23], ["2026-02-26", "DIP", 24, 0, 5.93], ["2026-04-14", "Emergências Médicas", 179, 3, 68.64], ["2026-04-14", "Radiologia", 20, 1, 8.25]], "states": {"Suspended": 38496, "New": 174, "Learning": 414, "Review": 4}, "subjects": {"AnKing Step Deck": {"cards": 35117, "active": 4, "due": 1}, "Aspectos Legais": {"cards": 23, "active": 23, "due": 0}, "CM III": {"cards": 678, "active": 0, "due": 0}, "DIP": {"cards": 753, "active": 197, "due": 110}, "Deck de teste": {"cards": 1, "active": 1, "due": 0}, "Emergências Médicas": {"cards": 409, "active": 228, "due": 189}, "Farmacologia": {"cards": 103, "active": 103, "due": 98}, "Financiamento do SUS": {"cards": 5, "active": 0, "due": 0}, "Instructions": {"cards": 1, "active": 0, "due": 0}, "Lei 8.080/90": {"cards": 9, "active": 0, "due": 0}, "Lei 8.142/90": {"cards": 11, "active": 0, "due": 0}, "Oftalmologia": {"cards": 325, "active": 0, "due": 0}, "Ortopedia": {"cards": 377, "active": 0, "due": 0}, "Otorrinolaringologia": {"cards": 261, "active": 0, "due": 0}, "Pediatria": {"cards": 385, "active": 0, "due": 0}, "Princípios do SUS": {"cards": 3, "active": 0, "due": 0}, "Radiologia": {"cards": 108, "active": 36, "due": 20}, "SDF VII": {"cards": 107, "active": 0, "due": 0}, "SDF VIII": {"cards": 87, "active": 0, "due": 0}, "Saúde Mental": {"cards": 105, "active": 0, "due": 0}, "Saúde do Idoso": {"cards": 72, "active": 0, "due": 0}, "Terapia Intensiva": {"cards": 148, "active": 0, "due": 0}}, "due": 418, "last": "2026-04-14", "fileDate": "2026-10-13"}, "obsidian": {"notes": [], "history": {"2026-12-23": {"notes": 0, "words": 0}}, "last": null}, "medcof": {"rows": [], "problems": [], "last": null}, "exams": {"checked": "2026-12-23", "exams": [{"id": "enare", "name": "ENAMED / ENARE", "board": "Inep + FGV", "note": "Duas inscrições separadas: Enamed (Inep) e Enare (HU Brasil). Em 2026, a do Enamed fechou em 1º de julho, antes da do Enare. O Enamed passa a ser semestral em 2027, então pode haver uma edição já no primeiro semestre; nenhuma data anunciada.", "link": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enamed", "editais": {"cycle": "2026", "links": [{"label": "Edital ENARE", "url": "https://enare2026.conhecimento.fgv.br/docs/36fa57ca8c688040ad69c657f67c4a5d.pdf?v=ea4bb6ba"}, {"label": "Edital ENAMED", "url": "https://abmes.org.br/arquivos/legislacoes/Edital-inep-071-2026-05-28-Republicado.pdf"}]}, "opens": {"date": "2027-06-14", "estimated": true, "last": "2026-06-15"}, "closes": {"date": "2027-07-04", "estimated": true, "last": "2026-07-05"}, "exam": {"date": "2027-09-12", "estimated": true, "last": "2026-09-13"}}, {"id": "sirio", "name": "Sírio-Libanês", "board": "Vunesp", "note": "Prova prática no ciclo anterior: 21 dez 2026.", "link": "https://www.vunesp.com.br/HSLI2601", "editais": {"cycle": "2026", "links": [{"label": "Edital", "url": "https://documento.vunesp.com.br/documento/stream/NzY2OTA1MQ%3d%3d"}]}, "opens": {"date": "2027-05-31", "estimated": true, "last": "2026-06-01"}, "closes": {"date": "2027-08-13", "estimated": true, "last": "2026-08-14"}, "exam": {"date": "2027-09-26", "estimated": true, "last": "2026-09-27"}}, {"id": "einstein", "name": "Einstein", "board": "Vunesp", "note": "Prova prática no ciclo anterior: 14 ou 16 dez 2026.", "link": "https://www.vunesp.com.br/FEAE2603", "editais": {"cycle": "2026", "links": [{"label": "Edital", "url": "https://documento.vunesp.com.br/documento/stream/Nzc3MTg1NA%3d%3d"}]}, "opens": {"date": "2027-08-18", "estimated": true, "last": "2026-08-19"}, "closes": {"date": "2027-09-20", "estimated": true, "last": "2026-09-21"}, "exam": {"date": "2027-11-01", "estimated": true, "last": "2026-11-02"}}, {"id": "iamspe", "name": "IAMSPE", "board": "Avança SP", "note": "Fase única. O edital foi retificado duas vezes; veja a página da prova.", "link": "https://www.avancasp.org.br/informacoes/283/", "editais": {"cycle": "2026", "links": [{"label": "Edital", "url": "https://anexos-r2.selecao.net.br/uploads/301/concursos/283/anexos/3c4a1c9b-cdc7-41e1-bc9d-8beb8599d121.pdf"}]}, "opens": {"date": "2027-10-19", "estimated": true, "last": "2026-10-20"}, "closes": {"date": "2027-11-02", "estimated": true, "last": "2026-11-03"}, "exam": {"date": "2027-11-27", "estimated": true, "last": "2026-11-28"}}, {"id": "unifesp", "name": "UNIFESP", "board": "Vunesp", "note": "Prova prática no ciclo anterior: 8 jan 2027. As inscrições fechariam em 30 out 2026 e foram prorrogadas até 3 nov. O edital teve três emendas; veja a página da prova.", "link": "https://www.vunesp.com.br/UFSP2602", "editais": {"cycle": "2026", "links": [{"label": "Edital", "url": "https://documento.vunesp.com.br/documento/stream/Nzg4NzcyOA%3d%3d"}]}, "opens": {"date": "2027-10-06", "estimated": true, "last": "2026-10-07"}, "closes": {"date": "2027-11-02", "estimated": true, "last": "2026-11-03"}, "exam": {"date": "2027-11-28", "estimated": true, "last": "2026-11-29"}}, {"id": "santacasa", "name": "Santa Casa SP", "board": "FCC", "note": "A segunda fase é análise de currículo.", "link": "https://www.concursosfcc.com.br/concursos/scmsp126/index.html", "editais": {"cycle": "2026", "links": [{"label": "Edital", "url": "https://www.concursosfcc.com.br/concursos/scmsp126/edital_de_abertura_21_09_26_publicar_2.pdf"}]}, "opens": {"date": "2027-10-04", "estimated": true, "last": "2026-10-05"}, "closes": {"date": "2027-11-03", "estimated": true, "last": "2026-11-04"}, "exam": {"date": "2027-12-04", "estimated": true, "last": "2026-12-05"}}, {"id": "usp", "name": "USP-SP", "board": "Fuvest", "note": "A segunda fase é análise de currículo. As inscrições fechariam em 26 out 2026 e foram prorrogadas até 28 out.", "link": "https://www.fuvest.br/residencia-medica/", "editais": {"cycle": "2026", "links": [{"label": "Edital", "url": "https://www.fuvest.br/wp-content/uploads/rm2027-edital-02-2026.pdf"}]}, "opens": {"date": "2027-10-05", "estimated": true, "last": "2026-10-06"}, "closes": {"date": "2027-10-27", "estimated": true, "last": "2026-10-28"}, "exam": {"date": "2027-12-05", "estimated": true, "last": "2026-12-06"}}, {"id": "sussp", "name": "SUS-SP", "board": "Vunesp", "note": "Fase única. O edital foi retificado várias vezes, inclusive no cálculo da nota; veja a página da prova.", "link": "https://www.vunesp.com.br/SESA2601", "editais": {"cycle": "2026", "links": [{"label": "Edital", "url": "https://documento.vunesp.com.br/documento/stream/Nzg5Mjg0Ng%3d%3d"}]}, "opens": {"date": "2027-10-19", "estimated": true, "last": "2026-10-20"}, "closes": {"date": "2027-11-04", "estimated": true, "last": "2026-11-05"}, "exam": {"date": "2027-12-12", "estimated": true, "last": "2026-12-13"}}]}, "warnings": []};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=n=>Math.round(n).toLocaleString('pt-BR');
+const pct=(a,b)=>b?Math.round(100*a/b)+'%':'–';
+const time=m=>m<60?Math.round(m)+' min':(m/60).toFixed(1).replace('.',',')+' h';
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const day=s=>new Date(s+'T12:00:00');
+const fmt=(d,o)=>d.toLocaleDateString('pt-BR',o).replace(/\./g,'').replace(/ de /g,' ');
+const nice=s=>s?fmt(day(s),{day:'numeric',month:'short',year:'numeric'}):'nunca';
+const PT={New:'Novos',Learning:'Aprendendo',Review:'Em revisão',Buried:'Adiados',Suspended:'Suspensos','Deleted cards':'Cartões excluídos','(no folder)':'(sem pasta)'},tr=s=>PT[s]||s;
+const plus=(d,n)=>{d=new Date(d);d.setDate(d.getDate()+n);return d};
+const today=day(D.built.slice(0,10));
+const A=D.anki||{days:[],states:{},subjects:{},due:0},O=D.obsidian||{notes:[],history:{}},M=D.medcof||{rows:[]};
+const PERIODS=[['30 dias',30],['90 dias',90],['12 meses',365],['Tudo',0]];
+let period=365;
+const sum=(rows,i)=>rows.reduce((t,r)=>t+r[i],0);
+function group(rows,key,idx){const m=new Map();for(const r of rows){const k=key(r);if(!m.has(k))m.set(k,idx.map(()=>0));idx.forEach((i,j)=>m.get(k)[j]+=r[i])}return m}
+const table=(head,rows)=>`<table><thead><tr>${head.map((h,i)=>`<th class="${i?'r':''}">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i?'r':''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const more=t=>`<details><summary>Ver em tabela</summary><div class="scroll">${t}</div></details>`;
+const card=(title,sub,body,cls='')=>`<div class="card ${cls}"><h3 class="q">${title}</h3><p class="sub">${sub}</p>${body}</div>`;
+const tile=(l,v,s)=>`<div class="kpi"><div class="label">${l}</div><div class="value">${v}</div><div class="delta">${s}</div></div>`;
+const put=(id,h)=>document.getElementById(id).innerHTML=h;
+const bars=(rows,max)=>rows.map(r=>`<div class="bar" tabindex="0" data-tip="${esc(r.tip)}"><span class="n">${esc(r.name)}</span><span class="track"><i style="width:${100*r.value/max}%"></i></span><span class="v">${r.label}</span></div>`).join('');
+
+function buckets(from){ // weeks for short periods, months otherwise
+  const span=(today-from)/864e5,monthly=span>100,out=[];
+  let d=new Date(from);
+  if(monthly)d=new Date(d.getFullYear(),d.getMonth(),1,12);else d=plus(d,-((d.getDay()+6)%7));
+  while(d<=today){const next=monthly?new Date(d.getFullYear(),d.getMonth()+1,1,12):plus(d,7);
+    out.push({a:iso(d),b:iso(next),label:monthly?fmt(d,{month:'short'})+(d.getMonth()==0||!out.length?" '"+String(d.getFullYear()).slice(2):''):fmt(d,{day:'numeric',month:'short'}),
+      name:monthly?d.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}):'Semana de '+nice(iso(d))});d=next}
+  return out}
+
+function timeChart(bs){
+  const W=1040,H=230,L=44,B=26,T=10,max0=Math.max(...bs.map(b=>b.anki+b.med),0)/60;
+  if(!max0)return '<p class="empty">Nenhum tempo de estudo registrado neste período.</p>';
+  const step=[.25,.5,1,2,5,10,20,50,100].find(s=>max0/s<=5)||200,max=Math.ceil(max0/step)*step,y=v=>T+(H-T-B)*(1-v/max),bw=(W-L)/bs.length,w=Math.min(24,bw*.65);
+  let s='';for(let v=0;v<=max+1e-9;v+=step)s+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(${v?'--grid':'--axis'})"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${String(+v.toFixed(2)).replace('.',',')}h</text>`;
+  const every=Math.ceil(bs.length/14);
+  bs.forEach((b,i)=>{const x=L+bw*i+(bw-w)/2,a=b.anki/60,m=b.med/60,h0=y(0)-y(a),h1=y(0)-y(m);
+    const top=(yy,h,c)=>{const r=Math.min(4,h);return `<path d="M${x},${yy+h}v${-(h-r)}q0,${-r} ${r},${-r}h${w-2*r}q${r},0 ${r},${r}v${h-r}z" fill="var(${c})"/>`};
+    if(a)s+=m?`<rect x="${x}" y="${y(a)}" width="${w}" height="${h0}" fill="var(--s1)"/>`:top(y(a),h0,'--s1');
+    if(m)s+=top(y(a+m),Math.max(1,h1-(a?2:0)),'--s2');
+    if(i%every==0)s+=`<text x="${L+bw*(i+.5)}" y="${H-6}" text-anchor="middle">${b.label}</text>`;
+    s+=`<rect x="${L+bw*i}" y="${T}" width="${bw}" height="${H-T-B}" fill="transparent" tabindex="0" aria-label="${esc(b.name)}: Anki ${time(b.anki)}, MedCof ${time(b.med)}" data-tip="${esc(b.name)}\nAnki: ${time(b.anki)}\nMedCof: ${time(b.med)}"/>`});
+  return `<div class="legend"><span><i style="background:var(--s1)"></i>Anki</span><span><i style="background:var(--s2)"></i>MedCof</span></div><div class="scroll"><svg style="min-width:560px" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tempo de estudo por fonte">${s}</svg></div>`+
+    more(table(['Período','Anki','MedCof'],bs.filter(b=>b.anki+b.med).map(b=>[b.name,time(b.anki),time(b.med)])))}
+
+const mins=new Map();A.days.forEach(r=>mins.set(r[0],(mins.get(r[0])||0)+r[4]));M.rows.forEach(r=>mins.set(r[0],(mins.get(r[0])||0)+r[5]));
+let year=0;
+function heat(){
+  document.querySelectorAll('#years button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.y==year));
+  const start=year?new Date(year,0,1,12):plus(today,-364),end=year&&year<today.getFullYear()?new Date(year,11,31,12):today;
+  let d=plus(start,-((start.getDay()+6)%7)),s='',col=0,lastM=-1,n=0,all=0,total=0,run=0,gap=0,best=0,rest=0;const c=15,L=34,months=[];
+  for(;d<=end;d=plus(d,1)){const r=(d.getDay()+6)%7,k=iso(d),m=mins.get(k)||0,e=(O.history[k]||{}).edited||0;
+    if(d>=start){all++;if(m){n++;total+=m;run++;gap=0;best=Math.max(best,run)}else{gap++;if(k!=iso(today))run=0;rest=Math.max(rest,gap)}
+      if(d.getMonth()!=lastM&&(r==0||d.getDate()==1)){lastM=d.getMonth();if(months.length&&col-months[months.length-1][0]<3)months.pop();months.push([col,fmt(d,{month:'short'}).toUpperCase()])}
+      const lv=m==0?0:m<15?1:m<30?2:m<60?3:4;
+      s+=`<rect x="${L+col*c}" y="${18+r*c}" width="13" height="13" rx="2" fill="var(--h${lv})" data-tip="${nice(k)}\n${m?time(m):'Sem estudo'}${e?`\n${e} nota${e>1?'s':''} editada${e>1?'s':''}`:''}"/>`}
+    if(r==6)col++}
+  months.forEach(m=>s+=`<text x="${L+m[0]*c}" y="11">${m[1]}</text>`);
+  ['Seg','Qua','Sex'].forEach((t,i)=>s+=`<text x="0" y="${29+i*30}">${t}</text>`);
+  const key=['Nada','Menos de 15 min','15–29 min','30–59 min','1 h ou mais'].map((t,i)=>`<span><i style="background:var(--h${i})"></i>${t}</span>`).join('');
+  const w=L+54*c,stats=[[n,'Dias de estudo em '+all],[all-n,'Dias sem estudo'],[best,'Maior sequência (dias)'],...(end==today?[[run,'Sequência atual (dias)']]:[]),[n?Math.round(total/n):0,'Média de min / dia de estudo'],[rest,'Maior pausa (dias)']];
+  put('path-body',`<div class="card"><div class="scroll"><svg class="heat" style="width:${w}px" viewBox="0 0 ${w} 124" role="img" aria-label="Minutos de estudo por dia">${s}</svg></div><div class="legend">${key}</div><div class="path-stats"${stats.length==5?' style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))"':''}>${stats.map(x=>`<div><div class="v">${num(x[0])}</div><div class="k">${x[1]}</div></div>`).join('')}</div></div>`)}
+
+function render(){
+  document.querySelectorAll('#period button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d==period));
+  const all=[...A.days.map(r=>r[0]),...M.rows.map(r=>r[0])].sort();
+  const from=period?plus(today,1-period):day(all[0]||iso(today)),f=iso(from);
+  const an=A.days.filter(r=>r[0]>=f),me=M.rows.filter(r=>r[0]>=f);
+  const am=sum(an,4),mm=sum(me,5),ans=sum(an,2),ok=sum(an,3),q=sum(me,3),qc=sum(me,4),days=new Set([...an,...me].map(r=>r[0])).size;
+  const bs=buckets(from).map(b=>({...b,anki:sum(an.filter(r=>r[0]>=b.a&&r[0]<b.b),4),med:sum(me.filter(r=>r[0]>=b.a&&r[0]<b.b),5)}));
+  put('study-body','<div class="mosaic kpis">'+tile('Tempo de estudo',time(am+mm),`Anki ${time(am)} · MedCof ${time(mm)}`)
+    +tile('Respostas no Anki',num(ans),ans?pct(ok,ans)+' de acertos':'nada neste período')
+    +tile('Questões MedCof',num(q),q?pct(qc,q)+' de acertos':'nada neste período')
+    +tile('Dias de estudo',num(days),days?time((am+mm)/days)+' por dia de estudo':'nada neste período')+'</div>'
+    +card('Tempo de estudo ao longo do tempo','horas por fonte',timeChart(bs)));
+
+  const subj=[...group(an,r=>tr(r[1]),[2,3,4])].sort((a,b)=>b[1][0]-a[1][0]),top=subj.slice(0,10),mx=Math.max(1,...top.map(s=>s[1][0]));
+  const st=['New','Learning','Review','Buried','Suspended'].filter(k=>A.states[k]).map(k=>[tr(k),num(A.states[k])]);st.unshift(['Para revisar agora',num(A.due)]);
+  put('anki-body','<div class="grid2">'
+    +card('Respostas por matéria',subj.length>10?'As 10 maiores neste período':'Neste período',subj.length?bars(top.map(([n,v])=>({name:n,value:v[0],label:num(v[0]),tip:`${n}\n${num(v[0])} respostas, ${pct(v[1],v[0])} de acertos\n${time(v[2])}`})),mx)+more(table(['Matéria','Respostas','Acertos','Tempo'],subj.map(([n,v])=>[n,num(v[0]),pct(v[1],v[0]),time(v[2])]))):`<p class="empty">Nenhuma resposta neste período. A última neste computador foi em ${nice(A.last)}.</p>`)
+    +card('Cartões por situação','Cartões suspensos nunca aparecem para revisão',table(['Situação','Cartões'],st)+`<details><summary>Cartões por matéria</summary>${table(['Matéria','Cartões','Não suspensos','Para revisar'],Object.entries(A.subjects).sort((a,b)=>b[1].cards-a[1].cards).map(([n,v])=>[n,num(v.cards),num(v.active),num(v.due)]))}</details>`)+'</div>');
+
+  const area=[...group(me,r=>r[1],[3,4,5])].sort((a,b)=>b[1][0]-a[1][0]),qa=area.filter(a=>a[1][0]);
+  put('medcof-body',me.length?'<div class="grid2">'+
+    card('Acertos por área','Percentual de acertos neste período',qa.length?bars(qa.map(([n,v])=>({name:n,value:v[1]/v[0],label:pct(v[1],v[0]),tip:`${n}\n${v[1]} acertos em ${v[0]}\n${time(v[2])}`})),1)+more(table(['Área','Questões','Acertos','Tempo'],area.map(([n,v])=>[n,num(v[0]),pct(v[1],v[0]),time(v[2])]))):'<p class="empty">Nenhuma questão registrada neste período.</p>')
+    +card('Últimas sessões','Do seu registro no Obsidian',`<div class="scroll">${table(['Tema','Área','Acertos','Data'],me.slice(-8).reverse().map(r=>[r[2]||'–',r[1],r[3]?`${r[4]}/${r[3]}`:'–',nice(r[0])]))}</div>`)+'</div>'
+    :card('Nenhuma sessão neste período','Abra <b>MedCof / Registro MedCof</b> no seu cofre do Obsidian, adicione uma linha por sessão e execute refresh.bat.',''));
+
+  const fo=new Map();O.notes.forEach(n=>{const k=tr(n.folder),v=fo.get(k)||[0,0,0];v[0]++;v[1]+=n.words;v[2]+=n.open;fo.set(k,v)});const fl=[...fo].sort((a,b)=>b[1][0]-a[1][0]);
+  put('notes-body',O.notes.length?'<div class="grid2">'+
+    card('Notas por pasta','Cofre inteiro',bars(fl.slice(0,12).map(([n,v])=>({name:n,value:v[0],label:num(v[0]),tip:`${n}\n${v[0]} notas, ${num(v[1])} palavras\n${v[2]} tarefas abertas`})),fl[0][1][0])+more(table(['Pasta','Notas','Palavras','Tarefas abertas'],fl.map(([n,v])=>[n,...v.map(num)]))))
+    +card('Editadas recentemente','Cofre inteiro',`<div class="scroll">${table(['Nota','Pasta','Palavras','Editada em'],O.notes.slice(0,8).map(n=>[n.title,tr(n.folder),num(n.words),nice(n.modified)]))}</div>`)+'</div>'
+    :card('Nenhuma nota ainda','As notas que você escrever no cofre aparecem aqui na próxima atualização. Use uma pasta principal por área para agrupá-las.',''))}
+
+document.getElementById('built').textContent='atualizado em '+nice(D.built.slice(0,10))+', '+D.built.slice(11,16);
+const T={ans:sum(A.days,2),ok:sum(A.days,3),min:sum(A.days,4)+sum(M.rows,5),q:sum(M.rows,3),qc:sum(M.rows,4),days:mins.size};
+put('totals',[[num(T.min/60),'Horas estudadas',`<b>${T.days}</b> dias de estudo`],[num(T.ans),'Respostas no Anki',`<b>${pct(T.ok,T.ans)}</b> de acertos`],[num(T.q),'Questões MedCof',T.q?`<b>${pct(T.qc,T.q)}</b> de acertos`:'nenhuma registrada'],[num(O.notes.length),'Notas no Obsidian',`<b>${num(O.notes.reduce((t,n)=>t+n.words,0))}</b> palavras`]].map(x=>`<div class="total"><div class="n">${x[0]}</div><div class="l">${x[1]}</div><div class="f">${x[2]}</div></div>`).join(''));
+put('credit',`Dados do Anki, do Obsidian e do seu registro do MedCof<br>Última resposta no Anki: ${nice(A.last)} · última sessão MedCof: ${nice(M.last)} · última nota editada: ${nice(O.last)}`);
+document.querySelectorAll('.next-card .x').forEach(b=>b.onclick=()=>b.parentElement.remove());
+if(D.anki){put('a-title',A.due==1?'1 cartão para revisar':num(A.due)+' cartões para revisar');put('a-last',nice(A.last));put('a-ok',pct(T.ok,T.ans))}else document.getElementById('anki-box').remove();
+const ys=[...new Set([...mins.keys()].map(k=>+k.slice(0,4)))].sort((a,b)=>b-a);
+put('years',[[0,'Últimos 365'],...ys.map(y=>[y,y])].map(y=>`<button data-y="${y[0]}">${y[1]}</button>`).join(''));
+document.getElementById('years').onclick=e=>{if(e.target.dataset.y){year=+e.target.dataset.y;heat()}};
+const spy=()=>{let on='';document.querySelectorAll('.section').forEach(s=>{if(s.getBoundingClientRect().top<140)on=s.id});document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('on',a.hash=='#'+on))};
+addEventListener('scroll',spy,{passive:true});
+document.getElementById('period').innerHTML=PERIODS.map(p=>`<button data-d="${p[1]}">${p[0]}</button>`).join('');
+document.getElementById('period').onclick=e=>{if(e.target.dataset.d){period=+e.target.dataset.d;render()}};
+const W=[...D.warnings];
+if(A.last&&(today-day(A.last))/864e5>14)W.push(`O Anki deste computador não tem respostas depois de ${nice(A.last)}. Se você estuda pelo celular, abra o Anki aqui, clique em Sincronizar, feche-o e atualize a página com refresh.bat.`);
+document.getElementById('warnings').innerHTML=W.map(w=>`<p class="warn">⚠\uFE0E ${esc(w)}</p>`).join('');
+const X=(D.exams||{exams:[]}).exams,KIND={opens:'Abertura das inscrições',closes:'Fim das inscrições',exam:'Prova'};
+const at=s=>new Date(s+'T00:00:00-03:00'); // São Paulo time
+const brToday=()=>new Date().toLocaleDateString('en-CA',{timeZone:'America/Sao_Paulo'});
+const until=s=>Math.round((at(s)-at(brToday()))/864e5);
+const badge=x=>x.estimated?'<span class="est">est.</span>':'<span class="est ok">oficial</span>';
+const editais=e=>`<div class="eds">${e.editais.links.map(l=>`<a class="ed" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="${esc(e.name)}: ${esc(l.label)} ${esc(l.cycle||e.editais.cycle)} (abre um PDF)">${esc(l.label)} ${esc(l.cycle||e.editais.cycle)} ↗</a>`).join('')}</div>`;
+const inDays=n=>n==0?'hoje':n==1?'amanhã':`em ${n} dias`;
+const status=e=>{const o=until(e.opens.date),c=until(e.closes.date);const s=e.opens.estimated||e.closes.estimated?' (est.)':'';return o>0?`Inscrições abrem ${inDays(o)}${s}`:c>=0?`Inscrições abertas, fecham ${inDays(c)}${s}`:'Inscrições encerradas'+s};
+const events=X.flatMap(e=>['opens','closes','exam'].map(k=>({k,e,...e[k]}))).sort((a,b)=>a.date<b.date?-1:1);
+const nextExam=()=>X.find(e=>until(e.exam.date)>=0);
+let shown='',month=null;
+function clock(){
+  const e=nextExam(),t=brToday();if(shown!=t+(e&&e.id)){shown=t+(e&&e.id);examList(e);calendar()}
+  if(!e)return;
+  const s=Math.max(0,Math.floor((at(e.exam.date)-Date.now())/1000)),p=[[Math.floor(s/86400),'d'],[Math.floor(s/3600)%24,'h'],[Math.floor(s/60)%60,'m'],[s%60,'s']];
+  const h=p.map(([v,u])=>`${v}<small>${u}</small>`).join('');put('clock',h);const c=document.getElementById('n-count');if(c)c.innerHTML=h}
+function examList(e){
+  if(!e){put('count','<p class="empty">Todas as provas já passaram.</p>');return}
+  const n=until(e.exam.date);
+  put('count',`<div class="count-l"><div class="unit">Próxima prova</div><div class="big">${n}</div><div class="unit">dia${n==1?'':'s'} restante${n==1?'':'s'}</div><div class="clock" id="clock"></div><p class="sub">ao vivo, até 0h do dia da prova</p>
+    <div class="who">${esc(e.name)}</div><p class="sub">${nice(e.exam.date)}${badge(e.exam)}</p></div>
+    <div class="count-r">${X.map(x=>{const d=until(x.exam.date);return `<div class="ex"><div class="d">${d<0?'–':d}</div><div><div class="nm">${esc(x.name)}</div><div class="st">${d<0?'Realizada':status(x)}</div>${editais(x)}</div><div class="dt">${nice(x.exam.date)}${badge(x.exam)}</div></div>`}).join('')}</div>`);
+  if(document.getElementById('next')){put('n-title',esc(e.name));put('n-date',nice(e.exam.date)+(e.exam.estimated?' (est.)':''))}}
+function calendar(){
+  const t=brToday();if(!month){const n=events.find(x=>x.date>=t);month=(n?n.date:t).slice(0,7)}
+  const [y,m]=month.split('-').map(Number),first=new Date(y,m-1,1,12),last=new Date(y,m,0,12).getDate(),lead=(first.getDay()+6)%7;
+  const mine=events.filter(x=>x.date.startsWith(month));
+  let h=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(w=>`<div class="wd">${w}</div>`).join('')+'<div class="out"></div>'.repeat(lead);
+  for(let i=1;i<=last;i++){const k=month+'-'+String(i).padStart(2,'0');
+    h+=`<div class="${k==t?'today':''}">${i}${mine.filter(x=>x.date==k).map(x=>`<span class="ev k-${x.k} ${x.estimated?'maybe':''}" data-tip="${esc(x.e.name)}\n${KIND[x.k]}: ${nice(x.date)}${x.estimated?'\nEstimada a partir de '+nice(x.last):'\nData oficial'}">${esc(x.e.name)}</span>`).join('')}</div>`}
+  h+='<div class="out"></div>'.repeat((7-(lead+last)%7)%7);
+  put('cal-days',h);put('cal-name',first.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}).replace(/^./,c=>c.toUpperCase()));
+  put('cal-list',mine.length?mine.map(x=>`<li><b>${fmt(day(x.date),{day:'numeric',month:'short'})}</b><span>${esc(x.e.name)}<br><span class="sub">${KIND[x.k]}</span>${badge(x)}</span></li>`).join(''):'<li><b>–</b><span>Nada neste mês.</span></li>')}
+function examSetup(){
+  put('exams-body',`<div class="card count" id="count"></div><div class="cal"><div class="card"><div class="cal-h"><b id="cal-name"></b><div class="seg" id="cal-nav"><button data-m="-1">← Anterior</button><button data-m="1">Próximo →</button><button data-m="0">Próxima data</button></div></div>
+    <div class="days" id="cal-days"></div><div class="legend"><span><i class="k-opens"></i>Abertura das inscrições</span><span><i class="k-closes"></i>Fim das inscrições</span><span><i class="k-exam"></i>Prova</span><span><span class="est" style="margin:0 6px 0 0">- -</span>Tracejado = estimada</span></div></div>
+    <div class="card"><h3 class="q">Neste mês</h3><ul class="agenda" id="cal-list"></ul></div></div>
+    <div class="card" style="margin-top:12px"><h3 class="q">Todas as datas</h3><p class="sub">As datas estimadas são as do ciclo anterior mais 52 semanas, mantendo o dia da semana. Os editais marcados 2026 são do ciclo anterior, até saírem os de 2027. Última verificação: ${nice(D.exams.checked)}.</p><div class="scroll"><table><thead><tr><th>Página da prova</th><th>Edital</th><th>Abertura das inscrições</th><th>Fim das inscrições</th><th>Dia da prova</th><th>Bom saber</th></tr></thead><tbody>${X.map(e=>`<tr><td><a class="lnk" href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.name)}</a><br><span class="sub">${esc(e.board)}</span></td><td>${editais(e)}</td>${['opens','closes','exam'].map(k=>`<td>${nice(e[k].date)}${badge(e[k])}<br><span class="sub">anterior: ${nice(e[k].last)}</span></td>`.replace('<td>','<td style="white-space:nowrap">')).join('')}<td class="nt">${esc(e.note)}</td></tr>`).join('')}</tbody></table></div></div>`);
+  document.getElementById('cal-nav').onclick=v=>{const m=v.target.dataset.m;if(m==null)return;if(m=='0')month=null;else{const [y,mo]=month.split('-').map(Number);month=iso(new Date(y,mo-1+ +m,1,12)).slice(0,7)}calendar()};
+  clock();setInterval(clock,1000)}
+const tip=document.getElementById('tip');
+function show(t,x,y){tip.textContent=t.dataset.tip;tip.style.opacity=1;tip.style.left=Math.max(8,Math.min(x+14,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=Math.max(8,y-tip.offsetHeight-12)+'px'}
+document.addEventListener('pointermove',e=>{const t=e.target.closest('[data-tip]');t?show(t,e.clientX,e.clientY):tip.style.opacity=0});
+document.addEventListener('focusin',e=>{const t=e.target.closest('[data-tip]');if(t){const r=t.getBoundingClientRect();show(t,r.left+r.width/2,r.top)}});
+document.addEventListener('focusout',()=>tip.style.opacity=0);
+if(X.length)examSetup();else{document.getElementById('exams').remove();document.getElementById('next').remove()}
+render();heat();spy();
+</script>
+</body>
+</html>
